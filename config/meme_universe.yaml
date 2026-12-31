@@ -1,0 +1,30 @@
+# Dynamic discovery uses CoinGecko's public category listing when enabled.
+# Every discovered base ticker is cross-checked against active Bybit USDT linear perpetuals.
+# Symbol collisions are possible: review candidates before adding them to the production allowlist.
+discovery:
+  enabled: true
+  provider: coingecko
+  category_slug: meme-token
+  refresh_hours: 24
+  max_candidates: 300
+  require_manual_approval: true
+
+# Explicit approvals. These are base tickers, not full Bybit symbols.
+approved_base_coins:
+  - DOGE
+  - SHIB
+  - PEPE
+  - BONK
+  - WIF
+  - FLOKI
+  - MEME
+  - BOME
+  - TURBO
+  - MEW
+
+# Never scan these, even if discovered.
+denied_base_coins: []
+
+# Optional manual symbol overrides (Bybit symbols).
+approved_symbols: []
+denied_symbols: []

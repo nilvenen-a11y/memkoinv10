@@ -1,0 +1,5 @@
+# Backtest assumptions; values are configurable and must be replaced with actual account fee tier.
+fee_per_side_pct: 0.055
+slippage_per_side_pct: 0.05
+max_holding_bars: 288
+history_page_limit: 1000

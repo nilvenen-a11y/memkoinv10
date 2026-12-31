@@ -1,0 +1,25 @@
+services:
+  scanner:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "app.scanner"]
+    restart: unless-stopped
+    environment:
+      SIGNALS_DB_PATH: /srv/app/data/signals.db
+    volumes:
+      - ../config:/srv/app/config:ro
+      - ../data:/srv/app/data
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["uvicorn", "api.read_api:app", "--host", "0.0.0.0", "--port", "8000"]
+    restart: unless-stopped
+    environment:
+      SIGNAL_API_TOKEN: ${SIGNAL_API_TOKEN:?Set SIGNAL_API_TOKEN}
+      SIGNALS_DB_PATH: /srv/app/data/signals.db
+    volumes:
+      - ../data:/srv/app/data:ro
+    ports:
+      - "127.0.0.1:8000:8000"
